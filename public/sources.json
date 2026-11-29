@@ -1,0 +1,48 @@
+{
+  "checked": "2026-11-29",
+  "business": "https://yandex.ru/maps/org/77772692583/",
+  "rating": {
+    "ratingCount": 323,
+    "ratingValue": 5,
+    "reviewCount": 296
+  },
+  "assets": [
+    {
+      "file": "images/hair.webp",
+      "source": "https://t.me/color_stydio/2687"
+    },
+    {
+      "file": "images/hair-detail.webp",
+      "source": "https://t.me/color_stydio/2687"
+    },
+    {
+      "file": "images/silver.webp",
+      "source": "https://t.me/color_stydio/2700"
+    },
+    {
+      "file": "images/makeup.webp",
+      "source": "https://t.me/color_stydio/2708"
+    },
+    {
+      "file": "images/nails.webp",
+      "source": "https://t.me/color_stydio/2714"
+    },
+    {
+      "file": "images/look.webp",
+      "source": "https://t.me/color_stydio/2719"
+    },
+    {
+      "file": "images/french.webp",
+      "source": "https://t.me/color_stydio/2728"
+    },
+    {
+      "file": "images/process.webp",
+      "source": "https://t.me/color_stydio/2692"
+    },
+    {
+      "file": "images/yandex-french.webp",
+      "source": "https://yandex.ru/maps/org/77772692583/",
+      "description": "Выкладкой френч в исполнении топового мастера нашей студии Ангелины 🤍"
+    }
+  ]
+}

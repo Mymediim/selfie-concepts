@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { concepts, page, salon } from '../data/salon';
+interface Props {title:string; theme?:string; description?:string;}
+const { title, theme='chooser', description='Салон красоты «Селфи» в Горловке. Окрашивание, стрижки, маникюр и макияж. Пушкинская, 32.' } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} /><meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={theme === 'art' ? '#191919' : '#f8f5ef'} />
+    <title>{title} — Селфи</title><link rel="icon" href={`${page()}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body class={theme}>
+    <a class="skip" href="#main">Перейти к содержимому</a>
+    <div class="demo-bar"><a href={page()}>Селфи · дизайн-концепции</a><nav aria-label="Выбор концепции">{concepts.map((c,i)=><a href={page(c.slug)} aria-current={theme===c.slug ? 'page' : undefined}><span class="desktop-label">{c.label}</span><span class="mobile-label">{i+1}</span></a>)}</nav><span class="demo-label">Пробный просмотр</span></div>
+    <slot />
+    <dialog id="booking" aria-labelledby="booking-title"><div class="dialog-inner"><button class="close" data-close aria-label="Закрыть окно">×</button><span class="eyebrow">Селфи · Горловка</span><h2 id="booking-title">Начнём с вашего<br/><em>пожелания</em></h2><p>Расскажите, какой образ вам хочется, и уточните удобное время у администратора.</p><div class="booking-links"><a class="button" href={salon.tel}>Позвонить {salon.phone}</a><a class="button outline" href={salon.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a><a class="button outline" href={salon.max} target="_blank" rel="noopener noreferrer">Написать в MAX</a></div><p class="fine">Горловка, Пушкинская, 32 · Запись по согласованию</p></div></dialog>
+    <dialog id="lightbox" aria-label="Просмотр работы"><button class="close" data-close aria-label="Закрыть фотографию">×</button><img id="lightbox-image" src="" alt=""/><p id="lightbox-caption"></p><a id="lightbox-source" target="_blank" rel="noopener noreferrer">Публикация салона</a></dialog>
+    <script>
+      const booking = document.querySelector<HTMLDialogElement>('#booking');
+      const lightbox = document.querySelector<HTMLDialogElement>('#lightbox');
+      const openDialog=(dialog:HTMLDialogElement|null)=>{dialog?.showModal();document.body.classList.add('modal-open');};
+      document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>openDialog(booking)));
+      document.querySelectorAll<HTMLDialogElement>('dialog').forEach(d=>{
+        d.querySelector('[data-close]')?.addEventListener('click',()=>d.close());
+        d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+        d.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{
+        const im=document.querySelector<HTMLImageElement>('#lightbox-image');
+        if(im){im.src=b.dataset.src||'';im.alt=b.dataset.caption||'';}
+        const caption=document.querySelector('#lightbox-caption');if(caption)caption.textContent=b.dataset.caption||'';
+        const source=document.querySelector<HTMLAnchorElement>('#lightbox-source');if(source)source.href=b.dataset.source||'';
+        openDialog(lightbox);
+      }));
+      document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+        document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+        document.querySelectorAll<HTMLElement>('[data-category]').forEach(el=>el.hidden=b.dataset.filter!=='all'&&el.dataset.category!==b.dataset.filter);
+      }));
+      const menu=document.querySelector<HTMLButtonElement>('[data-menu]');
+      const nav=document.querySelector<HTMLElement>('#site-nav');
+      menu?.addEventListener('click',()=>{const expanded=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(expanded));nav?.classList.toggle('is-open',expanded);});
+      nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu?.setAttribute('aria-expanded','false');nav.classList.remove('is-open');}));
+    </script>
+  </body>
+</html>

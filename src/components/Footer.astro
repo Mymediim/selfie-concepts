@@ -1,0 +1,5 @@
+---
+import { salon, page } from '../data/salon';
+---
+<section class="contact-section wrap" id="contacts"><div><span class="eyebrow">Будем рады встрече</span><h2>Ваше время<br/>для <em>себя.</em></h2><button class="button" data-book>Записаться в «Селфи»</button></div><div class="contact-info"><h3>Горловка<br/>Пушкинская, 32</h3><a class="phone" href={salon.tel}>{salon.phone}</a><p>Подберём удобное время при записи.</p><a class="text-link" href={salon.route} target="_blank" rel="noopener noreferrer">Построить маршрут в Яндексе</a><div class="socials"><a href={salon.vk} target="_blank" rel="noopener noreferrer">VK</a><a href={salon.telegram} target="_blank" rel="noopener noreferrer">Telegram</a><a href={salon.max} target="_blank" rel="noopener noreferrer">MAX</a></div></div></section>
+<footer class="site-footer wrap"><a class="logo" href={page()}>селфи</a><span>Салон красоты · Горловка</span><a href={salon.yandex} target="_blank" rel="noopener noreferrer">Мы на Яндекс Картах</a></footer><div class="preview-note wrap">Демонстрационная концепция. Фотографии — из публикаций салона. Данные Яндекса проверены 29.11.2026.</div>

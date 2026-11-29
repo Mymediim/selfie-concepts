@@ -1,0 +1,38 @@
+[
+  {
+    "id": 74254359,
+    "title": "Выкладной френч от Ангелины",
+    "category": "Маникюр",
+    "description": "Ангелина показала вариант френча. Фотографии работы опубликованы в новостях салона.",
+    "alt": "Выкладной френч от мастера Ангелины — фото из Яндекс Карт",
+    "file": "news-french.webp",
+    "date": "2026-11-27",
+    "source": "https://yandex.ru/maps/org/selfi/77772692583/?tab=posts",
+    "sourceUri": "tycoon_events/1.x/post/74254359",
+    "publicationTime": 1795768330213
+  },
+  {
+    "id": 74262131,
+    "title": "Новогодний розыгрыш с Limba Cosmetics",
+    "category": "События",
+    "description": "Салон и магазин косметики анонсировали розыгрыш услуг и уходовых наборов. Итоги назначены на 30 декабря 2026. Условия участия — в Яндексе.",
+    "alt": "Фото к публикации о новогоднем розыгрыше Селфи и Limba Cosmetics",
+    "file": "news-giveaway.webp",
+    "date": "2026-11-27",
+    "source": "https://yandex.ru/maps/org/selfi/77772692583/?tab=posts",
+    "sourceUri": "tycoon_events/1.x/post/74262131",
+    "publicationTime": 1795768233054
+  },
+  {
+    "id": 74076990,
+    "title": "Макияж с выразительным акцентом",
+    "category": "Работы мастеров",
+    "description": "Любовь представила работу с акцентом на глаза. Фотографии готового образа — в публикации салона.",
+    "alt": "Макияж от мастера Любови — фото из новости на Яндекс Картах",
+    "file": "news-makeup.webp",
+    "date": "2026-11-23",
+    "source": "https://yandex.ru/maps/org/selfi/77772692583/?tab=posts",
+    "sourceUri": "tycoon_events/1.x/post/74076990",
+    "publicationTime": 1795423807942
+  }
+]

@@ -14,10 +14,10 @@ export const concepts = [
   {slug:'place', name:'Цвет вашего настроения', label:'Смелый цвет', color:'#d3c1f2', photo:'look', description:'Сиреневый, насыщенный синий и вишнёвый. Крупная типографика и цветовые секции.'},
 ];
 export const works = [
-  {photo:'hair',title:'Мягкие переходы цвета',category:'hair',label:'Окрашивание Freehand',source:'https://t.me/color_stydio/2687'},
-  {photo:'silver',title:'Красота серебристых оттенков',category:'hair',label:'Интеграция седины',source:'https://t.me/color_stydio/2700'},
-  {photo:'makeup',title:'Выразительность в деталях',category:'makeup',label:'Макияж · мастер Любовь',source:'https://t.me/color_stydio/2708'},
-  {photo:'nails',title:'Нежный белый',category:'nails',label:'Маникюр · мастер Яна',source:'https://t.me/color_stydio/2714'},
-  {photo:'look',title:'Образ для особого вечера',category:'makeup',label:'Макияж и причёска',source:'https://t.me/color_stydio/2719'},
-  {photo:'yandex-french',title:'Линии, которые влюбляют',category:'nails',label:'Выкладной френч · мастер Ангелина',source:'https://yandex.ru/maps/org/77772692583/'},
+  {photo:'hair',title:'Freehand',category:'hair',label:'Окрашивание Freehand',source:'https://t.me/color_stydio/2687'},
+  {photo:'silver',title:'Седина',category:'hair',label:'Интеграция седины',source:'https://t.me/color_stydio/2700'},
+  {photo:'makeup',title:'Макияж',category:'makeup',label:'Макияж · мастер Любовь',source:'https://t.me/color_stydio/2708'},
+  {photo:'nails',title:'Маникюр',category:'nails',label:'Маникюр · мастер Яна',source:'https://t.me/color_stydio/2714'},
+  {photo:'look',title:'Вечерний образ',category:'makeup',label:'Макияж и причёска',source:'https://t.me/color_stydio/2719'},
+  {photo:'yandex-french',title:'Френч',category:'nails',label:'Выкладной френч · мастер Ангелина',source:'https://yandex.ru/maps/org/77772692583/'},
 ];

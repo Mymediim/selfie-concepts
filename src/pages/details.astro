@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';import News from '../components/News.astro';import Reviews from '../components/Reviews.astro';import Header from '../components/Header.astro';import Footer from '../components/Footer.astro';import Work from '../components/Work.astro';import ServiceChoice from '../components/ServiceChoice.astro';import TrustStrip from '../components/TrustStrip.astro';import VisitGuide from '../components/VisitGuide.astro';import {image,works,salon} from '../data/salon';
 ---
 <Base title="Красота в деталях" theme="details"><Header/><main id="main">
-<section class="light-hero wrap"><div class="hero-copy"><h1>Окрашивание<br/>в <em>«Селфи».</em></h1><p>Freehand, интеграция седины и стрижки в Горловке. Маникюр и макияж — для законченного образа.</p><button class="button" data-book data-service="Окрашивание">Обсудить окрашивание</button></div><div class="light-hero-photo"><img src={image('hair')} alt="Окрашивание Freehand — работа мастеров салона Селфи" width="960" height="1280" fetchpriority="high"/></div></section>
+<section class="light-hero wrap"><div class="hero-copy"><h1>Окрашивание</h1><p>Freehand, интеграция седины и стрижки в Горловке. Маникюр и макияж — для законченного образа.</p><button class="button" data-book data-service="Окрашивание">Обсудить окрашивание</button></div><div class="light-hero-photo"><img src={image('hair')} alt="Окрашивание Freehand — работа мастеров салона Селфи" width="960" height="1280" fetchpriority="high"/></div></section>
 <TrustStrip/>
-<ServiceChoice title="Что хочется" emphasis="изменить?"/>
-<section class="section wrap" id="works"><div class="section-heading"><h2>Выберите работу,<br/><em>которая нравится.</em></h2><a class="text-link" href={salon.vk} target="_blank" rel="noopener noreferrer">Больше работ во ВКонтакте</a></div><div class="light-works">{[works[0],works[1],works[3],works[2]].map(work=><Work work={work}/>)}</div></section>
+<ServiceChoice title="Услуги" emphasis=""/>
+<section class="section wrap" id="works"><div class="section-heading"><h2>Наши работы</h2><a class="text-link" href={salon.vk} target="_blank" rel="noopener noreferrer">Больше работ во ВКонтакте</a></div><div class="light-works">{[works[0],works[1],works[3],works[2]].map(work=><Work work={work}/>)}</div></section>
 <Reviews id="about"/>
 <News/><VisitGuide/><Footer/></main></Base>

@@ -1,0 +1,27 @@
+/* Short headings stay on 1 line; descriptions retain natural wrapping. */
+h1,h2,h3{white-space:nowrap}
+.details h2,.art h2,.place h2,.chooser h2,
+.place .service-choice h2,.place .visit-guide h2,.place .reviews-section h2,
+.place .news-section h2,.place .contact-section h2,.art .art-about h2,
+.color-team h2,.color-portfolio h2,.contact-section h2{font-size:clamp(2rem,3.8vw,4rem);line-height:1.2}
+.place .color-hero h1 em{display:inline}
+.details .light-hero h1{font-size:clamp(2rem,4.5vw,5.3rem)}
+.chooser .chooser-intro h1{font-size:clamp(2rem,6vw,5.5rem)}
+.contact-section h2{margin-top:0}
+#booking .dialog-inner h2{font-size:clamp(1.4rem,5vw,2.6rem);line-height:1.25}
+@media(max-width:850px){.contact-info h3,.place .contact-info h3{font-size:1.5rem}}
+@media(max-width:600px){
+  .details h2,.art h2,.place h2,.chooser h2,
+  .place .service-choice h2,.place .visit-guide h2,.place .reviews-section h2,
+  .place .news-section h2,.place .contact-section h2,.art .art-about h2,
+  .color-team h2,.color-portfolio h2,.contact-section h2{font-size:clamp(1.6rem,8.2vw,2.4rem);line-height:1.25}
+  .details .light-hero h1{font-size:clamp(1.85rem,9.7vw,3rem)}
+  .place .color-hero h1{font-size:clamp(2rem,10.4vw,4.2rem)}
+  .chooser .chooser-intro h1{font-size:clamp(2rem,9.5vw,3rem)}
+  .chooser .concept-description h2{font-size:1.25rem}
+  .intent-card h3,.art .intent-card h3,.place .intent-card h3{font-size:clamp(1.05rem,5.5vw,1.4rem)}
+  .news-content h3,.art .news-content h3,.place .news-content h3{font-size:clamp(1.05rem,5.25vw,1.4rem)}
+  .contact-info h3,.place .contact-info h3{font-size:1.35rem}
+  .visit-steps h3,.place .visit-steps h3{font-size:1.15rem}
+  #booking .dialog-inner h2{font-size:clamp(1.4rem,6.5vw,2rem)}
+}

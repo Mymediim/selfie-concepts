@@ -4,7 +4,7 @@ import {base,salon} from '../data/salon';
 const {id='reviews'}=Astro.props;
 ---
 <section class="reviews-section wrap" id={id}>
-  <div class="section-heading"><h2>Отзывы<br/><em>гостей.</em></h2><a class="text-link" href={salon.yandex+'reviews/'} target="_blank" rel="noopener noreferrer">Все отзывы в Яндексе</a></div>
+  <div class="section-heading"><h2>Отзывы</h2><a class="text-link" href={salon.yandex+'reviews/'} target="_blank" rel="noopener noreferrer">Все отзывы в Яндексе</a></div>
   <div class="reviews-carousel" data-reviews role="region" aria-roledescription="карусель" aria-label="Отзывы гостей салона" tabindex="0">
     <div class="review-panels">{reviews.map((r,i)=><article class="review-slide" data-review-slide hidden={i!==0} id={`review-slide-${i+1}`} aria-roledescription="слайд" aria-label={`${i+1} из ${reviews.length}`}>
       <div class="review-person"><a href={r.profile} target="_blank" rel="noopener noreferrer" aria-label={`Профиль автора: ${r.name}`}><img src={`${base}/images/${r.avatar}`} alt={`Аватар ${r.name} из Яндекса`} width="80" height="80" loading="lazy"/></a><div><a class="review-name" href={r.profile} target="_blank" rel="noopener noreferrer">{r.name}</a><span class="review-stars" aria-label={`Оценка ${r.rating} из 5`}>★★★★★</span><time datetime={r.date}>{r.date.split('-').reverse().join('.')}</time></div></div>

@@ -1,0 +1,32 @@
+---
+import reviews from '../data/reviews.json';
+import {base,salon} from '../data/salon';
+const {id='reviews'}=Astro.props;
+---
+<section class="reviews-section wrap" id={id}>
+  <div class="section-heading"><h2>Отзывы<br/><em>гостей.</em></h2><a class="text-link" href={salon.yandex+'reviews/'} target="_blank" rel="noopener noreferrer">Все отзывы в Яндексе</a></div>
+  <div class="reviews-carousel" data-reviews role="region" aria-roledescription="карусель" aria-label="Отзывы гостей салона" tabindex="0">
+    <div class="review-panels">{reviews.map((r,i)=><article class="review-slide" data-review-slide hidden={i!==0} id={`review-slide-${i+1}`} aria-roledescription="слайд" aria-label={`${i+1} из ${reviews.length}`}>
+      <div class="review-person"><a href={r.profile} target="_blank" rel="noopener noreferrer" aria-label={`Профиль автора: ${r.name}`}><img src={`${base}/images/${r.avatar}`} alt={`Аватар ${r.name} из Яндекса`} width="80" height="80" loading="lazy"/></a><div><a class="review-name" href={r.profile} target="_blank" rel="noopener noreferrer">{r.name}</a><span class="review-stars" aria-label={`Оценка ${r.rating} из 5`}>★★★★★</span><time datetime={r.date}>{r.date.split('-').reverse().join('.')}</time></div></div>
+      <div class="review-quote"><span class="review-subject">{r.subject}</span><blockquote>«{r.excerpt}»</blockquote><span class="review-excerpt-label">Фрагмент отзыва · Яндекс Карты</span></div>
+    </article>)}</div>
+    <div class="review-controls" data-review-controls hidden><button type="button" class="review-step" data-review-step="-1" aria-label="Предыдущий отзыв">Назад</button><div class="review-dots" role="group" aria-label="Выбрать отзыв">{reviews.map((r,i)=><button type="button" class="review-dot" data-review-index={i} aria-pressed={i===0?'true':'false'} aria-controls={`review-slide-${i+1}`} aria-label={`Показать отзыв ${i+1}: ${r.name}`}>{i+1}</button>)}</div><span class="review-counter" data-review-counter aria-live="polite" aria-atomic="true">1 / {reviews.length}</span><button type="button" class="review-step" data-review-step="1" aria-label="Следующий отзыв">Дальше</button></div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach(carousel=>{
+    const slides=Array.from(carousel.querySelectorAll<HTMLElement>('[data-review-slide]'));
+    const dots=Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-review-index]'));
+    const controls=carousel.querySelector<HTMLElement>('[data-review-controls]');
+    const counter=carousel.querySelector<HTMLElement>('[data-review-counter]');
+    let current=0;
+    const show=(index:number)=>{current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.hidden=i!==current);dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===current)));if(counter)counter.textContent=`${current+1} / ${slides.length}`;};
+    if(controls&&slides.length>1)controls.hidden=false;
+    carousel.querySelectorAll<HTMLButtonElement>('[data-review-step]').forEach(b=>b.addEventListener('click',()=>show(current+Number(b.dataset.reviewStep))));
+    dots.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.reviewIndex))));
+    carousel.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'){e.preventDefault();show(current-1);}if(e.key==='ArrowRight'){e.preventDefault();show(current+1);}});
+    let startX=0,startY=0;
+    carousel.addEventListener('touchstart',e=>{if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY;}},{passive:true});
+    carousel.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!t)return;const dx=t.clientX-startX,dy=t.clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)show(current+(dx<0?1:-1));},{passive:true});
+  });
+</script>

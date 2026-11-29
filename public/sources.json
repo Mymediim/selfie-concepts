@@ -44,5 +44,40 @@
       "source": "https://yandex.ru/maps/org/77772692583/",
       "description": "Выкладкой френч в исполнении топового мастера нашей студии Ангелины 🤍"
     }
+  ],
+  "reviews": [
+    {
+      "name": "Валерия Замашная",
+      "avatar": "review-author-1.webp",
+      "excerpt": "подобрали домашний уход по волосам",
+      "subject": "Стрижка и домашний уход",
+      "rating": 5,
+      "date": "2026-10-26",
+      "profile": "https://yandex.ru/maps/user/f2y1fd6c634hz0ctdnwmujven4",
+      "source": "https://yandex.ru/maps/org/selfi/77772692583/reviews/",
+      "reviewId": "qYUzz_kMkAND6Bx9Sab_rwfzLTvaO1"
+    },
+    {
+      "name": "Каролина",
+      "avatar": "review-author-2.webp",
+      "excerpt": "Помогла подобрать идеальный оттенок для тонирования",
+      "subject": "Тонирование и стрижка",
+      "rating": 5,
+      "date": "2026-09-07",
+      "profile": "https://yandex.ru/maps/user/hg288e7ttbek5kb7etw38uam7m",
+      "source": "https://yandex.ru/maps/org/selfi/77772692583/reviews/",
+      "reviewId": "stqQQzroZxjBcBqW2MbRZUkizJaWONP"
+    },
+    {
+      "name": "Алексей",
+      "avatar": "review-author-3.webp",
+      "excerpt": "Стрижка на высшем уровне",
+      "subject": "Мужская стрижка",
+      "rating": 5,
+      "date": "2026-04-15",
+      "profile": "https://yandex.ru/maps/user/ahz1mwrn239q6qzgy5cbxjqmr4",
+      "source": "https://yandex.ru/maps/org/selfi/77772692583/reviews/",
+      "reviewId": "hxb-knBI_7rQcGis-BAEXdx5_UO61MS"
+    }
   ]
 }

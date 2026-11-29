@@ -1,5 +1,6 @@
 ---
 import {image} from '../data/salon';
 const {work}=Astro.props;
+const service=work.photo==='silver'?'Интеграция седины':work.category==='hair'?'Окрашивание':work.category==='nails'?'Маникюр и педикюр':'Макияж и причёска';
 ---
-<figure class="work" data-category={work.category}><button data-gallery data-src={image(work.photo)} data-caption={`${work.title} · ${work.label}`} data-source={work.source} aria-label={`Посмотреть: ${work.title}`}><img src={image(work.photo)} alt={work.title} loading="lazy" width="800" height="1067"/><span class="view-photo">Смотреть работу</span></button><figcaption><h3>{work.title}</h3><span>{work.label}</span></figcaption></figure>
+<figure class="work" data-category={work.category}><button data-gallery data-src={image(work.photo)} data-caption={`${work.title} · ${work.label}`} data-source={work.source} aria-label={`Посмотреть: ${work.title}`}><img src={image(work.photo)} alt={work.title} loading="lazy" width="800" height="1067"/><span class="view-photo">Смотреть работу</span></button><figcaption><h3>{work.title}</h3><span>{work.label}</span><button class="work-book text-link" data-book data-service={service}>Обсудить похожий результат</button></figcaption></figure>

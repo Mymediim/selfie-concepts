@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/color.css';
+import '../styles/conversion.css';
 import { concepts, page, salon } from '../data/salon';
 interface Props {title:string; theme?:string; description?:string;}
 const { title, theme='chooser', description='Салон красоты «Селфи» в Горловке. Окрашивание, стрижки, маникюр и макияж. Пушкинская, 32.' } = Astro.props;
@@ -17,13 +18,25 @@ const { title, theme='chooser', description='Салон красоты «Сел�
     <a class="skip" href="#main">Перейти к содержимому</a>
     <div class="demo-bar"><a href={page()}>Селфи · дизайн-концепции</a><nav aria-label="Выбор концепции">{concepts.map((c,i)=><a href={page(c.slug)} aria-current={theme===c.slug ? 'page' : undefined}><span class="desktop-label">{c.label}</span><span class="mobile-label">{i+1}</span></a>)}</nav><span class="demo-label">Пробный просмотр</span></div>
     <slot />
-    <dialog id="booking" aria-labelledby="booking-title"><div class="dialog-inner"><button class="close" data-close aria-label="Закрыть окно">×</button><span class="eyebrow">Селфи · Горловка</span><h2 id="booking-title">Начнём с вашего<br/><em>пожелания</em></h2><p>Расскажите, какой образ вам хочется, и уточните удобное время у администратора.</p><div class="booking-links"><a class="button" href={salon.tel}>Позвонить {salon.phone}</a><a class="button outline" href={salon.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a><a class="button outline" href={salon.max} target="_blank" rel="noopener noreferrer">Написать в MAX</a></div><p class="fine">Горловка, Пушкинская, 32 · Запись по согласованию</p></div></dialog>
+    <dialog id="booking" aria-labelledby="booking-title"><div class="dialog-inner"><button class="close" data-close aria-label="Закрыть окно">×</button><h2 id="booking-title">Запись<br/><em>в «Селфи».</em></h2><label class="booking-label" for="booking-service">На какую услугу?</label><select id="booking-service"><option value="">Выберите услугу</option><option>Окрашивание</option><option>Интеграция седины</option><option>Маникюр и педикюр</option><option>Макияж и причёска</option><option>Стрижка, укладка или биозавивка</option></select><p class="booking-context" id="booking-context" aria-live="polite">Назовите услугу и удобную дату. Стоимость, мастера и свободное время уточните у администратора.</p><div class="booking-links"><a class="button" href={salon.tel}>Позвонить {salon.phone}</a></div><p class="fine">Запись подтверждает администратор.<br/>Горловка, Пушкинская, 32.</p><div class="booking-channels"><span>Посмотреть работы и новости:</span><a href={salon.telegram} target="_blank" rel="noopener noreferrer">Telegram-канал</a><a href={salon.max} target="_blank" rel="noopener noreferrer">Канал в MAX</a><a href={salon.vk} target="_blank" rel="noopener noreferrer">Сообщество VK</a></div></div></dialog>
     <dialog id="lightbox" aria-label="Просмотр работы"><button class="close" data-close aria-label="Закрыть фотографию">×</button><img id="lightbox-image" src="" alt=""/><p id="lightbox-caption"></p><a id="lightbox-source" target="_blank" rel="noopener noreferrer">Публикация салона</a></dialog>
+    {theme!=='chooser'&&<div class="mobile-bookbar"><a href="#services">Выбрать услугу</a><button class="button" data-book>Уточнить запись</button></div>}
     <script>
       const booking = document.querySelector<HTMLDialogElement>('#booking');
       const lightbox = document.querySelector<HTMLDialogElement>('#lightbox');
       const openDialog=(dialog:HTMLDialogElement|null)=>{dialog?.showModal();document.body.classList.add('modal-open');};
-      document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>openDialog(booking)));
+      const serviceSelect=document.querySelector<HTMLSelectElement>('#booking-service');
+      const bookingContext=document.querySelector('#booking-context');
+      const serviceHints:Record<string,string>={
+        'Окрашивание':'Для звонка: текущий цвет, длина волос и желаемый оттенок. Уточните стоимость, длительность и свободное время.',
+        'Интеграция седины':'Расскажите о текущем цвете и желаемом результате. Обсудите с мастером подходящую технику, стоимость и время визита.',
+        'Маникюр и педикюр':'Назовите нужную услугу и пожелания к покрытию или дизайну. Уточните, требуется ли снятие, стоимость и свободное время.',
+        'Макияж и причёска':'Назовите дату события и время, к которому нужно быть готовыми. Уточните стоимость и возможность записаться на обе услуги.',
+        'Стрижка, укладка или биозавивка':'Назовите услугу и пожелания. Уточните стоимость, подходящего мастера и свободное время.',
+      };
+      const updateService=()=>{if(bookingContext)bookingContext.textContent=serviceHints[serviceSelect?.value||'']||'Назовите услугу и удобную дату. Стоимость, мастера и свободное время уточните у администратора.';};
+      serviceSelect?.addEventListener('change',updateService);
+      document.querySelectorAll<HTMLElement>('[data-book]').forEach(b=>b.addEventListener('click',()=>{if(serviceSelect)serviceSelect.value=b.dataset.service||'';updateService();openDialog(booking);}));
       document.querySelectorAll<HTMLDialogElement>('dialog').forEach(d=>{
         d.querySelector('[data-close]')?.addEventListener('click',()=>d.close());
         d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});

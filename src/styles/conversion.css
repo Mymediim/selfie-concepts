@@ -96,3 +96,6 @@
 @media(max-width:350px){.mobile-bookbar{gap:12px;padding-inline:15px}.mobile-bookbar>a,.mobile-bookbar .button{font-size:.75rem}.mobile-bookbar .button{padding-inline:13px}.details .light-works .work img{height:200px}.details .light-works{gap:25px 14px}.details .light-works .work h3{font-size:.9375rem}}
 
 .color-work-grid .work .work-book{border-bottom:1px solid currentColor}
+
+.place .color-hero h1{letter-spacing:-.06em;word-spacing:.12em}
+@media(min-width:1151px){.art .intent-card{grid-template-columns:.9fr 1.2fr 190px}.art .intent-card button{justify-self:end}}

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/color.css';
 import { concepts, page, salon } from '../data/salon';
 interface Props {title:string; theme?:string; description?:string;}
 const { title, theme='chooser', description='Салон красоты «Селфи» в Горловке. Окрашивание, стрижки, маникюр и макияж. Пушкинская, 32.' } = Astro.props;
@@ -9,7 +10,7 @@ const { title, theme='chooser', description='Салон красоты «Сел�
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} /><meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content={theme === 'art' ? '#191919' : '#f8f5ef'} />
+    <meta name="theme-color" content={theme === 'art' ? '#191919' : theme === 'place' ? '#d3c1f2' : '#f8f5ef'} />
     <title>{title} — Селфи</title><link rel="icon" href={`${page()}favicon.svg`} type="image/svg+xml" />
   </head>
   <body class={theme}>

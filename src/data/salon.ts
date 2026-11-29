@@ -11,7 +11,7 @@ export const salon = {
 export const concepts = [
   {slug:'details', name:'Красота в деталях', label:'Светлая эстетика', color:'#efe6df', photo:'hair', description:'Мягкий свет, естественные оттенки и красота настоящих работ.'},
   {slug:'art', name:'Искусство преображения', label:'Выразительное портфолио', color:'#242424', photo:'makeup', description:'Смелая композиция и крупные планы. Всё внимание — результату.'},
-  {slug:'place', name:'Ваше место красоты', label:'Тёплое знакомство', color:'#dce3d5', photo:'process', description:'Люди, забота и знакомое чувство: здесь меня понимают.'},
+  {slug:'place', name:'Цвет вашего настроения', label:'Смелый цвет', color:'#d3c1f2', photo:'look', description:'Сиреневый, насыщенный синий и вишнёвый. Крупная типографика и цветовые секции.'},
 ];
 export const works = [
   {photo:'hair',title:'Мягкие переходы цвета',category:'hair',label:'Окрашивание Freehand',source:'https://t.me/color_stydio/2687'},

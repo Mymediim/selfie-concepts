@@ -1,0 +1,55 @@
+/* Touch layout shared by the 3 visual concepts. */
+@media(max-width:600px){
+  .demo-bar{padding:4px 16px;gap:8px;min-height:48px}
+  .demo-bar>a{display:flex;align-items:center;min-height:44px;font-size:.6875rem}
+  .demo-bar nav{gap:0}
+  .demo-bar nav a{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:44px;padding:8px}
+  .site-header,.art .site-header,.place .site-header{gap:10px;height:88px}
+  .site-header .logo{font-size:2.25rem}
+  .place .site-header .logo{font-size:2.2rem}
+  .site-header .header-book{min-height:44px;padding:10px 14px}
+  .menu-toggle{width:44px;min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+  .button{max-width:100%;line-height:1.5}
+  .section,.conversion-section,.reviews-section,.news-section{padding-block:48px}
+  .section-heading{align-items:flex-start;gap:14px;margin-bottom:28px}
+  .section-heading>.text-link{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
+  .details .light-hero-photo{width:100%;margin-left:0;height:auto;aspect-ratio:3/4}
+  .art .art-main-photo{height:auto;aspect-ratio:3/4}
+  .details .light-works .work img,.art .art-works .work img{height:auto;aspect-ratio:3/4}
+  .details .light-works,.art .art-works{gap:28px 16px}
+  .work .view-photo{display:none}
+  .work button:focus-visible{outline-offset:3px}
+  .work figcaption{padding-top:14px}
+  .art .art-works .work figcaption>span{font-size:.75rem;line-height:1.65}
+  .filters{gap:8px;margin-bottom:26px}
+  .filters button{min-height:44px;padding:10px 16px}
+  .contact-section{gap:28px;padding-block:48px}
+  .contact-info h3{margin-bottom:12px}
+  .contact-info .phone,.contact-info>.text-link,.socials a,.site-footer>a:last-child{display:flex;align-items:center;min-height:44px}
+  .socials{gap:4px 20px;margin-top:20px}
+  .review-name{min-height:44px;display:flex;align-items:center;line-height:1.45}
+  .review-controls{grid-template-columns:1fr 1fr;gap:12px}
+  .review-controls .review-step:first-child{grid-column:1;grid-row:1}
+  .review-controls .review-step:last-child{grid-column:2;grid-row:1}
+  .review-controls .review-dots{grid-column:1 / -1;grid-row:2;gap:8px}
+  .review-controls .review-dot{width:44px;min-height:44px}
+  .review-controls .review-counter{grid-column:1 / -1;grid-row:3}
+  .mobile-bookbar{gap:12px;padding-inline:20px}
+  .mobile-bookbar>a{display:flex;align-items:center;min-height:44px}
+  .mobile-bookbar .button{flex-shrink:0}
+  body:not(.chooser){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .booking-channels a{display:flex;align-items:center;min-height:44px}
+  #booking .dialog-inner{padding:52px 24px 28px}
+  #lightbox .dialog-close{min-width:44px;min-height:44px}
+}
+@media(max-width:350px){
+  .demo-bar{padding-inline:12px}
+  .demo-bar>a{font-size:.625rem}
+  .demo-bar nav a{min-width:36px}
+  .site-header .logo{font-size:2rem}
+  .place .site-header .logo{font-size:2rem}
+  .site-header .header-book{padding-inline:10px}
+  .mobile-bookbar{padding-inline:16px}
+  .mobile-bookbar .button{padding-inline:14px}
+  .place .intent-card{padding:20px}
+}

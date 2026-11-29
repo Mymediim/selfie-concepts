@@ -4,6 +4,7 @@ import '../styles/color.css';
 import '../styles/conversion.css';
 import '../styles/reviews.css';
 import '../styles/news.css';
+import '../styles/motion.css';
 import { concepts, page, salon } from '../data/salon';
 interface Props {title:string; theme?:string; description?:string;}
 const { title, theme='chooser', description='Салон красоты «Селфи» в Горловке. Окрашивание, стрижки, маникюр и макияж. Пушкинская, 32.' } = Astro.props;
@@ -24,9 +25,11 @@ const { title, theme='chooser', description='Салон красоты «Сел�
     <dialog id="lightbox" aria-label="Просмотр работы"><button class="close" data-close aria-label="Закрыть фотографию">×</button><img id="lightbox-image" src="" alt=""/><p id="lightbox-caption"></p><a id="lightbox-source" target="_blank" rel="noopener noreferrer">Публикация салона</a></dialog>
     {theme!=='chooser'&&<div class="mobile-bookbar"><a href="#services">Выбрать услугу</a><button class="button" data-book>Уточнить запись</button></div>}
     <script>
+      import {startMotion,animateDialog,animateFilterResults} from '../scripts/motion';
+      startMotion();
       const booking = document.querySelector<HTMLDialogElement>('#booking');
       const lightbox = document.querySelector<HTMLDialogElement>('#lightbox');
-      const openDialog=(dialog:HTMLDialogElement|null)=>{dialog?.showModal();document.body.classList.add('modal-open');};
+      const openDialog=(dialog:HTMLDialogElement|null)=>{if(!dialog)return;dialog.showModal();document.body.classList.add('modal-open');animateDialog(dialog);};
       const serviceSelect=document.querySelector<HTMLSelectElement>('#booking-service');
       const bookingContext=document.querySelector('#booking-context');
       const serviceHints:Record<string,string>={
@@ -54,6 +57,7 @@ const { title, theme='chooser', description='Салон красоты «Сел�
       document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
         document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
         document.querySelectorAll<HTMLElement>('[data-category]').forEach(el=>el.hidden=b.dataset.filter!=='all'&&el.dataset.category!==b.dataset.filter);
+        animateFilterResults();
       }));
       const menu=document.querySelector<HTMLButtonElement>('[data-menu]');
       const nav=document.querySelector<HTMLElement>('#site-nav');

@@ -14,13 +14,14 @@ const {id='reviews'}=Astro.props;
   </div>
 </section>
 <script>
+  import {animateReview} from '../scripts/motion';
   document.querySelectorAll<HTMLElement>('[data-reviews]').forEach(carousel=>{
     const slides=Array.from(carousel.querySelectorAll<HTMLElement>('[data-review-slide]'));
     const dots=Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-review-index]'));
     const controls=carousel.querySelector<HTMLElement>('[data-review-controls]');
     const counter=carousel.querySelector<HTMLElement>('[data-review-counter]');
     let current=0;
-    const show=(index:number)=>{current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.hidden=i!==current);dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===current)));if(counter)counter.textContent=`${current+1} / ${slides.length}`;};
+    const show=(index:number)=>{const previous=current;current=(index+slides.length)%slides.length;slides.forEach((s,i)=>{s.getAnimations().forEach(a=>a.cancel());s.hidden=i!==current;});dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===current)));if(counter)counter.textContent=`${current+1} / ${slides.length}`;if(previous!==current)animateReview(slides[current],index>previous?1:-1);};
     if(controls&&slides.length>1)controls.hidden=false;
     carousel.querySelectorAll<HTMLButtonElement>('[data-review-step]').forEach(b=>b.addEventListener('click',()=>show(current+Number(b.dataset.reviewStep))));
     dots.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.reviewIndex))));

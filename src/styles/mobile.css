@@ -15,7 +15,8 @@
   .section-heading>.text-link{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
   .details .light-hero-photo{width:100%;margin-left:0;height:auto;aspect-ratio:3/4}
   .art .art-main-photo{height:auto;aspect-ratio:3/4}
-  .details .light-works .work img,.art .art-works .work img{height:auto;aspect-ratio:3/4}
+  .details .light-works .work img,.art .art-works .work img,.place .color-work-grid .work img{height:auto;aspect-ratio:3/4}
+  .site-header nav a,.color-team a.text-link{display:flex;align-items:center;min-height:44px}
   .details .light-works,.art .art-works{gap:28px 16px}
   .work .view-photo{display:none}
   .work button:focus-visible{outline-offset:3px}

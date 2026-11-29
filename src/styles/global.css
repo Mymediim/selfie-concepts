@@ -9,3 +9,4 @@
 /* Editorial review: keep hero groups separate and preserve reading order. */
 .art .art-hero-grid{margin-top:30px}
 @media(max-width:600px){.art .art-statement{display:block;padding-top:0;padding-bottom:30px}.art .art-statement p{max-width:390px;margin:0 0 24px;line-height:1.75}.art .art-main-photo{grid-row:auto}.art .art-hero-grid{gap:0;margin-top:28px}}
+@media(min-width:601px){.art .art-statement{align-self:start;padding-top:40px;padding-bottom:0}}
